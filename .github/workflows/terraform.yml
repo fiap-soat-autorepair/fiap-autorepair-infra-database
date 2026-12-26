@@ -41,8 +41,8 @@ jobs:
     name: Format and Validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: 1.16.6
       - run: terraform fmt -check -recursive
@@ -56,8 +56,8 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: 1.16.6
       - run: terraform init -backend-config="resource_group_name=$TFSTATE_RESOURCE_GROUP" -backend-config="storage_account_name=$TFSTATE_STORAGE_ACCOUNT"
@@ -74,8 +74,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: homologacao
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: 1.16.6
       - run: terraform init -backend-config="resource_group_name=$TFSTATE_RESOURCE_GROUP" -backend-config="storage_account_name=$TFSTATE_STORAGE_ACCOUNT"
@@ -90,12 +90,12 @@ jobs:
     runs-on: ubuntu-latest
     environment: producao
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: 1.16.6
           terraform_wrapper: false
-      - uses: azure/login@v2
+      - uses: azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -108,7 +108,7 @@ jobs:
         run: bash ../scripts/read-app-users.sh hom
       # A action abre uma regra temporária no firewall para o IP do runner e a remove no fim.
       - name: Create app users (hom)
-        uses: azure/sql-action@v2.3
+        uses: azure/sql-action@dae62750f3e645283b7755717b44a2029c0735fb # v2.3
         with:
           connection-string: ${{ steps.hom.outputs.admin_connection }}
           path: scripts/create-app-users.sql
@@ -118,7 +118,7 @@ jobs:
         id: prod
         run: bash ../scripts/read-app-users.sh prod
       - name: Create app users (prod)
-        uses: azure/sql-action@v2.3
+        uses: azure/sql-action@dae62750f3e645283b7755717b44a2029c0735fb # v2.3
         with:
           connection-string: ${{ steps.prod.outputs.admin_connection }}
           path: scripts/create-app-users.sql
@@ -131,8 +131,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: producao
     steps:
-      - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: 1.16.6
       - run: terraform init -backend-config="resource_group_name=$TFSTATE_RESOURCE_GROUP" -backend-config="storage_account_name=$TFSTATE_STORAGE_ACCOUNT"

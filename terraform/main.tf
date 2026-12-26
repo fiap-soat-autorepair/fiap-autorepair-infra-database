@@ -27,6 +27,10 @@ resource "azurerm_mssql_server" "main" {
   administrator_login_password  = random_password.admin.result
   minimum_tls_version           = "1.2"
   public_network_access_enabled = true
+
+  identity {
+    type = "SystemAssigned"
+  }
 }
 
 # Oferta gratuita: serverless, pausa sozinho quando ocioso e, se a cota mensal acabar, pausa até o
