@@ -13,9 +13,8 @@ on:
         options: [plan, destroy]
         default: plan
 
-permissions:
-  id-token: write
-  contents: read
+# Os jobs que entram na Azure só rodam depois do bootstrap, que cria a variável AZURE_CLIENT_ID
+# da organização. Até lá, o pipeline só valida o código.
 
 concurrency:
   group: terraform-state
@@ -53,7 +52,7 @@ jobs:
   # PRs entram na Azure pelo subject "pull_request" da credencial federada, sem environment.
   plan-pull-request:
     name: Plan
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' && vars.AZURE_CLIENT_ID != ''
     needs: validate
     runs-on: ubuntu-latest
     steps:
@@ -68,8 +67,9 @@ jobs:
   plan:
     name: Plan (develop)
     if: >-
+      vars.AZURE_CLIENT_ID != '' && (
       (github.event_name == 'push' && github.ref == 'refs/heads/develop') ||
-      (github.event_name == 'workflow_dispatch' && inputs.action == 'plan')
+      (github.event_name == 'workflow_dispatch' && inputs.action == 'plan'))
     needs: validate
     runs-on: ubuntu-latest
     environment: homologacao
@@ -85,7 +85,7 @@ jobs:
   # mascarados, então as senhas não podem passar de um job para outro.
   apply:
     name: Apply
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: vars.AZURE_CLIENT_ID != '' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     environment: producao
