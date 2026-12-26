@@ -2,7 +2,7 @@
 
 Terraform do banco de dados gerenciado (Azure SQL) do FIAP SOAT Tech Challenge, Fase 3 (ticket 49).
 
-Cria um servidor Azure SQL com um banco gratuito por ambiente (`autorepair-hom` e `autorepair-prod`), gera as senhas e grava as connection strings no Key Vault compartilhado. O schema **não** mora aqui: ele continua no `db/init.sql` do repo da API, aplicado pelo deploy da API.
+Cria um servidor Azure SQL com um banco gratuito por ambiente (`autorepair_hom` e `autorepair_prod`), gera as senhas e grava as connection strings no Key Vault compartilhado. O schema **não** mora aqui: ele continua no `db/init.sql` do repo da API, aplicado pelo deploy da API.
 
 ## Sumário
 
@@ -19,7 +19,7 @@ Cria um servidor Azure SQL com um banco gratuito por ambiente (`autorepair-hom` 
 |---|---|---|
 | Resource group | `rg-autorepair-data` | |
 | Servidor Azure SQL | `sql-autorepair-<sufixo>` | O sufixo aleatório existe porque o nome vira `<nome>.database.windows.net`, global na Azure |
-| Bancos | `autorepair-hom`, `autorepair-prod` | Oferta gratuita (serverless, 32 GB, pausa sozinho; esgotada a cota do mês, pausa em vez de cobrar) |
+| Bancos | `autorepair_hom`, `autorepair_prod` | Oferta gratuita (serverless, 32 GB, pausa sozinho; esgotada a cota do mês, pausa em vez de cobrar) |
 | Firewall | `AllowAllWindowsAzureIps` (+ `allow-admin` opcional) | Ver decisão 3 |
 | Segredos no Key Vault | `<env>-sql-admin-connection-string`, `<env>-sql-api-connection-string`, `<env>-sql-auth-connection-string` | Lidos pelo deploy da API e pela Function App |
 

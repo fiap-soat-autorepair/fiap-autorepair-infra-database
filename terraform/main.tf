@@ -38,8 +38,9 @@ resource "azurerm_mssql_server" "main" {
 resource "azapi_resource" "database" {
   for_each = var.environments
 
-  type      = "Microsoft.Sql/servers/databases@2023-08-01"
-  name      = "${var.prefix}-${each.key}"
+  type = "Microsoft.Sql/servers/databases@2023-08-01"
+  # Com sublinhado, não hífen: o db/init.sql da API faz "USE $(DatabaseName);" sem colchetes.
+  name      = "${var.prefix}_${each.key}"
   parent_id = azurerm_mssql_server.main.id
   location  = azurerm_resource_group.data.location
 

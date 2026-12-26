@@ -19,7 +19,7 @@ output "app_users" {
   sensitive = true
   value = {
     for env in var.environments : env => {
-      database         = "${var.prefix}-${env}"
+      database         = "${var.prefix}_${env}"
       admin_connection = local.connection_strings["${env}-sql-admin-connection-string"]
       api_user         = local.api_user
       api_password     = random_password.api[env].result
